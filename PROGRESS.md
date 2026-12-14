@@ -75,3 +75,6 @@ HB-443（2026-11-28，B内容）：仅将公司成立年份改2015，英文estab
 Duet-1211-54 (2026-12-11, B content): verified company-source copy candidate only; localized qualification / operator identity / partner-rental wording as applicable. No production release, price, payment, entitlement, form, configuration or data changes. Await final-copy approval.
 
 Muse-1214-WHALE10: approved four-language whale articles / snorkel cards; row839 v3 corrections applied. No program, payment or customer data changes. Publication pending verification.
+
+
+BR-2026-080 · 2026-12-14：已审定二世古安全新闻及既有入口候选；保留历史公告日期，临发核第3号仍场外关闭。仅内容，无程序/支付/预授权变更，待公网核验。
