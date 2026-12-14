@@ -73,3 +73,5 @@ BR-2026-060 / BR-2026-060 (2026-11-28)：仅新增当日海况新闻卡，四语
 HB-443（2026-11-28，B内容）：仅将公司成立年份改2015，英文established in 2015；个人2009到冲绳经历保留。精确文字/JSON-LD替换，其余字节守恒，支付/权益/预授权零影响。Wan已在交接E明确批准按原纯文字流程直接上线。
 
 Duet-1211-54 (2026-12-11, B content): verified company-source copy candidate only; localized qualification / operator identity / partner-rental wording as applicable. No production release, price, payment, entitlement, form, configuration or data changes. Await final-copy approval.
+
+Muse-1214-WHALE10: approved four-language whale articles / snorkel cards; row839 v3 corrections applied. No program, payment or customer data changes. Publication pending verification.
