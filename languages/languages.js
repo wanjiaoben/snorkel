@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   const names = {en:'English', 'zh-Hans':'简体中文', 'zh-Hant':'繁體中文', ja:'日本語', ko:'한국어', th:'ไทย', de:'Deutsch', fr:'Français', es:'Español', it:'Italiano', pt:'Português', nl:'Nederlands', da:'Dansk'};
-  // German, Spanish, Dutch and Danish await corrected approved timeline copy.
-  const enabled = ['en','zh-Hans','zh-Hant','ja','ko','th','fr','it','pt'];
+  const enabled = ['en','zh-Hans','zh-Hant','ja','ko','th','de','fr','es','it','pt','nl','da'];
   const additions = ['ko','th','de','fr','es','it','pt','nl','da'];
   const data = window.SNORKEL_TRANSLATIONS || {entries:{},structured:[],ui:{}};
   const originalSchemas = new Map();

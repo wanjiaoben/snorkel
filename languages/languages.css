@@ -14,3 +14,9 @@
   .float-nav{align-items:flex-end}
   .float-nav-btn{width:max-content;min-width:50px;max-width:90px;white-space:normal}
 }
+
+/* HB-854: keep the Chinese business card within its approved audiences. */
+[data-chinese-only]{display:none}
+html[lang="zh-Hans"] [data-chinese-only],html[lang="zh-Hant"] [data-chinese-only]{display:block}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hero-actions .hero-cta{margin:0}
