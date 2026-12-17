@@ -29,7 +29,7 @@
   }
   function translateSchema(item,lang) {
     if (Array.isArray(item)) return item.map(x => translateSchema(x,lang));
-    if (item && typeof item === 'object') return Object.fromEntries(Object.entries(item).map(([k,v])=>[k,translateSchema(v,lang)]));
+    if (item && typeof item === 'object') return Object.fromEntries(Object.entries(item).map(([k,v])=>[k,k === 'inLanguage' && v === 'en' ? lang : translateSchema(v,lang)]));
     if (typeof item === 'string') {
       const row = data.structured.find(row=>row.source===item);
       if (row) return row.values[lang] ?? item;
