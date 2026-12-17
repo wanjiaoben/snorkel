@@ -1,0 +1,22 @@
+.language-picker{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-family:system-ui,sans-serif}
+.language-picker select{font:inherit;color:#f7fbff;background:#0a1628;border:1px solid #9db4c8;border-radius:8px;padding:9px 30px 9px 10px;max-width:200px;min-height:40px}
+.article-language-bar{max-width:1100px;margin:12px auto 0;padding:0 20px;text-align:right}
+.lang-bar{flex-wrap:wrap;max-width:100%;box-sizing:border-box}
+[hidden]{display:none!important}
+[data-i18n], [data-lang].visible{overflow-wrap:anywhere}
+@media(max-width:640px){
+  .language-picker select{max-width:180px;font-size:14px}
+  .article-language-bar{padding:0 16px}
+  .nav-links,.topbar{flex-wrap:wrap}
+  .hero-fact,.fact-row>*{min-width:0}
+}
+@media(max-width:640px){
+  .float-nav{align-items:flex-end}
+  .float-nav-btn{width:max-content;min-width:50px;max-width:90px;white-space:normal}
+}
+
+/* HB-854: keep the Chinese business card within its approved audiences. */
+[data-chinese-only]{display:none}
+html[lang="zh-Hans"] [data-chinese-only],html[lang="zh-Hant"] [data-chinese-only]{display:block}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hero-actions .hero-cta{margin:0}

@@ -5,55 +5,23 @@
 
 // ── 语言 ──────────────────────────────────────────
 let currentLang = 'en';
-const supportedLangs = ['en', 'zh-Hant', 'ja', 'zh-Hans', 'ko', 'th'];
 const INQUIRY_ENDPOINT = 'https://inquiry-nice-okinawa-preview.gerheidicn.workers.dev/api/inquiries';
 
-function detectPreferredLang() {
-  const langs = navigator.languages && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language || 'en'];
-
-  for (const raw of langs) {
-    const lang = raw.toLowerCase();
-    if (lang.startsWith('zh')) {
-      if (lang.includes('tw') || lang.includes('hk') || lang.includes('mo') || lang.includes('hant')) {
-        return 'zh-Hant';
-      }
-      return 'zh-Hant'; // default Chinese to Traditional for HK/TW focus
-    }
-    if (lang.startsWith('ja')) return 'ja';
-    if (lang.startsWith('ko')) return 'en'; // Korean falls back to EN
-    if (lang.startsWith('th')) return 'en';
-    if (lang.startsWith('en')) return 'en';
-  }
-
-  return 'en';
+function detectPreferredLang() { return window.SnorkelLanguages.detect(); }
+function setLang(lang) { currentLang = window.SnorkelLanguages.set(lang); }
+function photoCaption(photo) {
+  const index = photo === PHOTOS.hero ? 0 : PHOTOS.gallery.indexOf(photo) + 1;
+  // Keep the original Chinese captions; fill previously missing languages.
+  if (currentLang === 'zh-Hans' || currentLang === 'zh-Hant') return photo.caption;
+  return window.SnorkelLanguages.text(`photos.cap${String(index).padStart(2,'0')}`) || photo.caption;
 }
-
-function setLang(lang) {
-  currentLang = supportedLangs.includes(lang) ? lang : 'en';
-
-  document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('visible'));
-
-  const groups = new Map();
-  document.querySelectorAll('[data-lang]').forEach(el => {
-    const parent = el.parentElement;
-    if (!groups.has(parent)) groups.set(parent, []);
-    groups.get(parent).push(el);
-  });
-
-  groups.forEach(items => {
-    const exact = items.filter(el => el.getAttribute('data-lang') === currentLang);
-    const fallback = items.filter(el => el.getAttribute('data-lang') === 'en');
-    const chosen = exact.length ? exact : (fallback.length ? fallback : [items[0]]);
-    chosen.forEach(el => el.classList.add('visible'));
-  });
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.langCode === currentLang);
-  });
-  document.documentElement.lang = currentLang;
-}
+window.addEventListener('snorkel:language', event => {
+  currentLang = event.detail.lang;
+  renderGallery(currentFilter);
+  renderLog();
+  document.getElementById('heroCredit').textContent = `📷 ${photoCaption(PHOTOS.hero)} · ${PHOTOS.hero.date}`;
+  if (document.getElementById('lightbox').classList.contains('open')) showLbPhoto();
+});
 
 // ── Hero 背景图 ───────────────────────────────────
 function renderHero() {
@@ -75,7 +43,7 @@ function renderHero() {
   );
   // credit
   const credit = document.getElementById('heroCredit');
-  credit.textContent = `📷 ${h.caption} · ${h.date}`;
+  credit.textContent = `📷 ${photoCaption(h)} · ${h.date}`;
 }
 
 // ── Gallery ───────────────────────────────────────
@@ -102,7 +70,7 @@ function renderGallery(filter = 'all') {
       <div class="gitem-img" style="background-image:url('${p.file}')">
         <div class="gitem-hover">
           <span class="gitem-tag-pill">${tagLabel(p.tag)}</span>
-          <p class="gitem-caption">${p.caption}</p>
+          <p class="gitem-caption">${photoCaption(p)}</p>
           <p class="gitem-date">${formatDate(p.date)}</p>
         </div>
       </div>
@@ -117,13 +85,13 @@ function renderGallery(filter = 'all') {
 
 function tagLabel(tag) {
   const map = { drone:'🚁 Drone', underwater:'🤿 Underwater', activity:'🏄 Activity', sunset:'🌅 Sunset' };
-  return map[tag] || tag;
+  return window.SnorkelLanguages.text('app.tag.' + tag) || map[tag] || tag;
 }
 
 function formatDate(d) {
   if (!d) return '';
   const dt = new Date(d);
-  return dt.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+  return dt.toLocaleDateString(currentLang, { year:'numeric', month:'short', day:'numeric' });
 }
 
 // ── Filter buttons ────────────────────────────────
@@ -140,7 +108,7 @@ function renderLog() {
       <span class="log-date">${formatDate(e.date)}</span>
       <span class="log-action log-${e.action}">${e.action}</span>
       <span class="log-files">${e.files.join(', ')}</span>
-      <span class="log-note">${e.note}</span>
+      <span class="log-note">${window.SnorkelLanguages.text('photos.lognote') || e.note}</span>
     </div>
   `).join('');
 }
@@ -163,7 +131,7 @@ function openLightbox(index) {
 function showLbPhoto() {
   const p = filteredPhotos[lbIndex];
   document.getElementById('lbImg').src = p.file;
-  document.getElementById('lbCaption').textContent = p.caption;
+  document.getElementById('lbCaption').textContent = photoCaption(p);
   document.getElementById('lbMeta').textContent =
     `${tagLabel(p.tag)} · ${formatDate(p.date)} · ${lbIndex+1} / ${filteredPhotos.length}`;
 }
@@ -219,7 +187,8 @@ function inquiryMessage(key) {
     }
   };
   const group = messages[key] || messages.error;
-  return group[currentLang] || group.en;
+  const keys = {sending:'app.status0',ok:'app.status1',missingTurnstile:'app.status2',error:'app.status3'};
+  return group[currentLang] || window.SnorkelLanguages.text(keys[key] || keys.error) || group.en;
 }
 
 function setInquiryStatus(key, type) {
