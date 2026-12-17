@@ -86,3 +86,5 @@ BR-2026-081 · 2026-12-14：已审定札幌共乘/滑雪巴士新闻及既有卡
 HB-835 · 2026-12-17：按已批准12-17改动表逐字替换现有页面年龄/取消条款，正文与FAQ同步；25组精确文案，原句不匹配按指令保留并在报告列key。现网八页与debce246基线一致；HTML标签/属性/链接、运行脚本、表单、图片均未改，JSON-LD解析和宪法门通过。仅内容，候选待预览及正式核验。
 
 HB-843 2026-12-17: Approved homepage-only copy follow-up to HB-835: fourteen minimum-age mentions, inclusive age-12 child count, and Korean/Thai charter cancellation text in body and FAQ schema. No links, scripts, prices, bookings or payment changes.
+
+HB-853 2026-12-17: Approved idx.g162 pregnancy restriction in four existing homepage translations; FAQ/schema/safety already prohibit participation. Exact text only; links/scripts/prices/bookings/health questionnaire unchanged. Candidate verified, production pending.
