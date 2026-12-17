@@ -10,3 +10,7 @@
   .nav-links,.topbar{flex-wrap:wrap}
   .hero-fact,.fact-row>*{min-width:0}
 }
+@media(max-width:640px){
+  .float-nav{align-items:flex-end}
+  .float-nav-btn{width:max-content;min-width:50px;max-width:90px;white-space:normal}
+}
