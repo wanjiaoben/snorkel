@@ -90,3 +90,5 @@ HB-843 2026-12-17: Approved homepage-only copy follow-up to HB-835: fourteen min
 HB-853 2026-12-17: Approved idx.g162 pregnancy restriction in four existing homepage translations; FAQ/schema/safety already prohibit participation. Exact text only; links/scripts/prices/bookings/health questionnaire unchanged. Candidate verified, production pending.
 
 HB-854 2026-12-17: Added approved Korean, Thai, German, French, Spanish, Italian, Portuguese, Dutch and Danish UI and static health pages. Shared language choice persists across five main pages. v2 corrects approved timeline text, Chinese-only business card visibility, 12px hero spacing/arrows and inclusive age-8 copy. Source/form protection, 45 mobile page-language views and constitution gate passed. No price, booking request/validation, payment, entitlement or production-data change. Production pending verified release.
+
+- HB-889 | 2026-12-18 | 内容候选完成，待 Wan 本行批准；未上线。检查与回退见 /Users/jiajia/repos/HB-889/REPORT.md。
