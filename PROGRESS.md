@@ -94,3 +94,4 @@ HB-854 2026-12-17: Added approved Korean, Thai, German, French, Spanish, Italian
 - HB-889 | 2026-12-18 | 内容候选完成，待 Wan 本行批准；未上线。检查与回退见 /Users/jiajia/repos/HB-889/REPORT.md。
 
 - BR-2026-139 | 2026-12-26 | 旅行资讯加一张四语卡片（冲绳11月游客数），正文在主站；只加内容，回退撤本PR。
+- Goose-1229-MARINE-FEATURES（2026-12-29）：新增鲸鱼共游页 /whale-swim/（英）、/whale-swim/zh/（简中）和与那国锤头鲨页 /hammerhead-yonaguni/（英、简中），互相链接、进站点地图；首页鲸鱼卡片档期 13 语改成 2027-01-23 至 03-18 并加链接；travel-news 鲸鱼条目注明一般出现期与活动档期。包船价 384,000 日元/船。回滚：revert 本 PR 合并提交。
